@@ -1,0 +1,15 @@
+[Unit]
+Description=Insight Forge API Server
+After=network.target
+
+[Service]
+Type=notify
+User=ubuntu
+WorkingDirectory=/home/ubuntu/insight_forge/backend
+Environment="PATH=/home/ubuntu/insight_forge/backend/venv/bin"
+ExecStart=/home/ubuntu/insight_forge/backend/venv/bin/gunicorn -c gunicorn.conf.py main:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
